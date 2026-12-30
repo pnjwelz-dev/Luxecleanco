@@ -1580,5 +1580,8 @@ body,nav,.hero,section,footer{background-color:#141315!important;background-imag
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);var t=document.getElementById(id);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+id);}});
 </script>
+<script id="email-fallback">
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="mailto:"]');if(!a)return;var addr=a.getAttribute('href').replace('mailto:','').split('?')[0];try{navigator.clipboard.writeText(addr)}catch(_){} var t=document.getElementById('email-toast');if(!t){t=document.createElement('div');t.id='email-toast';t.style.cssText='position:fixed;left:16px;right:16px;bottom:76px;z-index:99;background:#211d20;color:#f6d7c0;border:1px solid #c47a5e;border-radius:16px;padding:14px;text-align:center;font-weight:600';document.body.appendChild(t)}t.textContent='Email copied: '+addr+' — paste it in your email app if Mail did not open.';t.style.display='block';setTimeout(function(){t.style.display='none'},6000)});
+</script>
 </body>
 </html>
